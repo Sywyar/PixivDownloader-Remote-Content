@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sequence": 10,
-  "generatedAt": "2026-11-14T10:53:19Z",
-  "expiresAt": "2026-12-14T10:53:19Z",
+  "sequence": 11,
+  "generatedAt": "2026-11-28T07:27:14Z",
+  "expiresAt": "2026-12-28T07:27:14Z",
   "requiredLocales": [
     "zh-CN",
     "en-US",
@@ -82,6 +82,43 @@
           "summary": "v1.14.2 及以前版本的使用者請立即更新至 v1.14.3 及以上，降低對外 HTTPS 通訊遭劫持及 Cookie 等敏感資料外洩的風險。",
           "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/emsign-java-trust-2026-10-22/zh-Hant.html",
           "contentSha256": "0123571d945315f625bab98d2ab66b6e93e73f829b78735e229709d580e42105"
+        }
+      }
+    },
+    {
+      "id": "v1-15-0-release-2026-11-28",
+      "publishedAt": "2026-11-28T07:27:14Z",
+      "severity": "info",
+      "locales": {
+        "zh-CN": {
+          "title": "PixivDownloader v1.15.0 更新说明",
+          "summary": "支持 AI Agent 浏览与下载，新增页面编辑器、操作验证码与多 Cookie 轮换，小说翻译独立为插件；并公布下载页与多人模式调查结果及后续调整。",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/v1-15-0-release-2026-11-28/zh-CN.html",
+          "contentSha256": "2a8eef3886660f92d5dbdabac8b3c8cad2c6395d34c7d0e82b4df40b0ffcd373"
+        },
+        "en-US": {
+          "title": "PixivDownloader v1.15.0 release notes",
+          "summary": "AI agents can now browse and download for you, with a new page editor, CAPTCHA components and multi-cookie rotation, and novel translation now a separate plugin. This notice also shares the download page and multi-user mode survey results and the changes that follow.",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/v1-15-0-release-2026-11-28/en-US.html",
+          "contentSha256": "68d7acf8689682f4310de1d9905d3a96af777712f1d550ef3bf222321b66cd4f"
+        },
+        "zh-Hant": {
+          "title": "PixivDownloader v1.15.0 更新說明",
+          "summary": "支援 AI Agent 瀏覽與下載，新增頁面編輯器、操作驗證碼與多 Cookie 輪換，小說翻譯獨立為插件；並公布下載頁與多人模式調查結果及後續調整。",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/v1-15-0-release-2026-11-28/zh-Hant.html",
+          "contentSha256": "d054b9c7ad49d7807570ae663c8807872bb0e4e8cb1a7d0fe209b9dc7351ebf5"
+        },
+        "ja-JP": {
+          "title": "PixivDownloader v1.15.0 更新のお知らせ",
+          "summary": "AI エージェントによる閲覧とダウンロードに対応し、ページエディター、操作認証、複数 Cookie のローテーションを追加しました。小説翻訳は独立したプラグインになりました。あわせて、ダウンロードページとマルチユーザーモードの調査結果、今後の変更をお知らせします。",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/v1-15-0-release-2026-11-28/ja-JP.html",
+          "contentSha256": "f274f37561378f5cb15e4997f58c34326ed6694f66961fe2f2b47cc03647293c"
+        },
+        "ko-KR": {
+          "title": "PixivDownloader v1.15.0 업데이트 안내",
+          "summary": "AI 에이전트가 작품을 둘러보고 다운로드할 수 있게 되었고, 페이지 편집기, 작업 인증, 여러 Cookie 순환 사용이 추가되었으며, 소설 번역은 별도 플러그인으로 분리되었습니다. 다운로드 페이지와 다중 사용자 모드 설문 결과, 그리고 이후 변경 사항도 함께 안내합니다.",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/v1-15-0-release-2026-11-28/ko-KR.html",
+          "contentSha256": "17566a9346ad5319b577927a697ee48099efa2083c9ba1f4349572d85b4a1e67"
         }
       }
     }

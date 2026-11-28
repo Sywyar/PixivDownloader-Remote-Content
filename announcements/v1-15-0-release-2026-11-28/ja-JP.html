@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja-JP">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixivDownloader v1.15.0 更新のお知らせ</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f3f0e8; --panel: #ffffff; --ink: #16161d; --muted: #565866; --line: #16161d; --shadow: #16161d;
+      --accent: #0081d6; --link: #0067b8; --sticker: #ffd43b; --sticker-ink: #16161d; --marker: rgba(255, 212, 59, 0.55);
+      --track: #e8e4da; --bar: #8a8c99; --code-bg: #edf2f9; --callout: #f6f3ea; --term-bg: #16161d; --term-ink: #e9f1ff;
+      --head-bg: #16161d; --head-ink: #ffffff; --head-muted: #c9cdd8; --head-shadow: #0096fa; --pill-bg: #16161d; --pill-ink: #ffd43b;
+      font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif;
+    }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-size: 14px; line-height: 1.6; }
+    main { box-sizing: border-box; max-width: 900px; margin: 0 auto; padding: 22px 16px 18px; }
+    article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+    header, section:nth-of-type(n+5), footer { grid-column: 1 / -1; }
+    header, section { position: relative; box-sizing: border-box; border: 2.5px solid var(--line); border-radius: 4px; box-shadow: 5px 5px 0 var(--shadow); }
+    header { overflow: hidden; padding: 22px 24px 20px; color: var(--head-ink); background: var(--head-bg); box-shadow: 6px 6px 0 var(--head-shadow); }
+    header::before { content: "RELEASE NOTES · 2026.11.28"; display: block; margin-bottom: 8px; color: var(--sticker); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em; }
+    header::after { content: "1.15"; position: absolute; top: -16px; right: 14px; color: transparent; font-size: 5.4rem; font-weight: 900; line-height: 1; letter-spacing: -0.04em; -webkit-text-stroke: 2px var(--head-shadow); opacity: 0.7; pointer-events: none; }
+    h1 { position: relative; z-index: 1; max-width: calc(100% - 175px); margin: 0; font-size: clamp(1.5rem, 4.4vw, 2rem); font-weight: 850; line-height: 1.25; word-break: keep-all; }
+    header p { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 16px 0 0; color: var(--head-muted); font-size: 0.85rem; }
+    header strong { color: var(--sticker); font-size: 0.95rem; }
+    header strong::before { content: "▶ "; }
+    header code { flex: 1 1 240px; padding: 6px 10px; border: 2px dashed var(--sticker); border-radius: 4px; color: var(--head-ink); background: transparent; font-size: 0.88rem; user-select: all; }
+    section { padding: 20px 18px 12px; background: var(--panel); }
+    section::before { position: absolute; top: -15px; left: 16px; padding: 0 10px; border: 2px solid var(--line); border-radius: 3px; color: var(--sticker-ink); background: var(--sticker); font-size: 0.8rem; font-weight: 800; line-height: 1.65; letter-spacing: 0.04em; transform: rotate(-2deg); }
+    section:nth-of-type(even)::before { transform: rotate(1.5deg); }
+    section:nth-of-type(1)::before { content: "第1話"; }
+    section:nth-of-type(2)::before { content: "第2話"; }
+    section:nth-of-type(3)::before { content: "第3話"; }
+    section:nth-of-type(4)::before { content: "第4話"; }
+    section:nth-of-type(5)::before { content: "番外編"; }
+    section:nth-of-type(6)::before { content: "読者アンケート"; }
+    h2 { margin: 0 0 4px; font-size: 1.12rem; font-weight: 800; line-height: 1.4; }
+    p { margin: 5px 0; }
+    ul { margin: 6px 0 0; padding: 0; list-style: none; }
+    li { position: relative; margin: 6px 0; padding-left: 17px; }
+    li::before { content: ""; position: absolute; top: 0.6em; left: 2px; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); }
+    strong { font-weight: 800; }
+    li > strong:first-child, section:nth-of-type(5) strong { box-shadow: inset 0 -0.42em 0 var(--marker); }
+    a { color: var(--link); font-weight: 700; text-underline-offset: 2px; overflow-wrap: anywhere; }
+    code { padding: 1px 5px; border-radius: 4px; background: var(--code-bg); font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.86em; overflow-wrap: anywhere; }
+    section:nth-of-type(1) p:nth-of-type(2) code { display: block; padding: 8px 12px; color: var(--term-ink); background: var(--term-bg); font-size: 0.76rem; user-select: all; }
+    section:nth-of-type(1) p:nth-of-type(2) code::before { content: "$ "; color: var(--sticker); user-select: none; }
+    section:nth-of-type(6) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; align-content: start; }
+    section:nth-of-type(6) h2, section:nth-of-type(6) p:nth-of-type(1), section:nth-of-type(6) p:nth-of-type(6), section:nth-of-type(6) ul:nth-of-type(3) { grid-column: 1 / -1; }
+    section:nth-of-type(6) p:nth-of-type(2) { grid-area: 3 / 1; }
+    section:nth-of-type(6) ul:nth-of-type(1) { grid-area: 4 / 1 / 6 / 2; align-self: start; }
+    section:nth-of-type(6) p:nth-of-type(3) { grid-area: 6 / 1; align-self: start; }
+    section:nth-of-type(6) p:nth-of-type(4) { grid-area: 3 / 2; }
+    section:nth-of-type(6) ul:nth-of-type(2) { grid-area: 4 / 2; align-self: start; }
+    section:nth-of-type(6) p:nth-of-type(5) { grid-area: 5 / 2 / 7 / 3; align-self: start; }
+    section:nth-of-type(6) p:nth-of-type(1) { color: var(--muted); }
+    section:nth-of-type(6) p:nth-of-type(2), section:nth-of-type(6) p:nth-of-type(4) { margin-top: 10px; color: var(--muted); font-size: 0.86rem; }
+    section:nth-of-type(6) p:nth-of-type(2) strong, section:nth-of-type(6) p:nth-of-type(4) strong { display: block; color: var(--ink); font-size: 1rem; }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) { margin: 2px 0; }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; margin: 0; padding: 3px 0 16px; font-variant-numeric: tabular-nums; }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) li strong { box-shadow: none; }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) li code { grid-area: 2 / 1 / 3 / 3; padding: 0; color: var(--muted); background: none; font-size: 0.72rem; line-height: 1.3; }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) li::before, section:nth-of-type(6) ul:nth-of-type(-n+2) li::after { content: ""; position: absolute; top: auto; bottom: 5px; left: 0; height: 8px; border-radius: 0 4px 4px 0; transform: none; }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) li::before { right: 0; width: auto; background: var(--track); }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) li::after { background: var(--bar); }
+    section:nth-of-type(6) ul:nth-of-type(-n+2) li:first-child::after { background: var(--accent); }
+    section:nth-of-type(6) ul:nth-of-type(1) li:nth-child(1)::after { width: 63.6%; }
+    section:nth-of-type(6) ul:nth-of-type(1) li:nth-child(2)::after { width: 27.3%; }
+    section:nth-of-type(6) ul:nth-of-type(1) li:nth-child(3)::after { width: 9.1%; }
+    section:nth-of-type(6) ul:nth-of-type(2) li:nth-child(1)::after { width: 66.7%; }
+    section:nth-of-type(6) ul:nth-of-type(2) li:nth-child(2)::after { width: 33.3%; }
+    section:nth-of-type(6) p:nth-of-type(3), section:nth-of-type(6) p:nth-of-type(5) { margin: 4px 0; padding: 8px 12px; border-left: 4px solid var(--ink); background: var(--callout); font-size: 0.92rem; }
+    section:nth-of-type(6) p:nth-of-type(3) strong, section:nth-of-type(6) p:nth-of-type(5) strong { margin-right: 4px; padding: 1px 7px; border-radius: 3px; color: var(--pill-ink); background: var(--pill-bg); font-size: 0.78rem; }
+    section:nth-of-type(6) p:nth-of-type(6) { margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--track); }
+    section:nth-of-type(6) ul:nth-of-type(3) { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 8px 0 4px; }
+    section:nth-of-type(6) ul:nth-of-type(3) li { margin: 0; padding: 0; }
+    section:nth-of-type(6) ul:nth-of-type(3) li::before { content: none; }
+    section:nth-of-type(6) ul:nth-of-type(3) a { display: inline-block; padding: 2px 14px; border: 2px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--panel); box-shadow: 2px 2px 0 var(--shadow); text-decoration: none; }
+    section:nth-of-type(6) ul:nth-of-type(3) a:hover, section:nth-of-type(6) ul:nth-of-type(3) a:focus-visible { color: var(--sticker-ink); background: var(--sticker); }
+    footer { color: var(--muted); font-size: 0.78rem; text-align: center; }
+    footer p { margin: 0; }
+    footer time { font-weight: 700; }
+    ::selection { color: var(--sticker-ink); background: var(--sticker); }
+    @media (max-width: 640px) {
+      article { grid-template-columns: minmax(0, 1fr); }
+      section:nth-of-type(6) { display: block; }
+      header::after { top: -8px; font-size: 3.4rem; opacity: 0.45; }
+      h1 { max-width: calc(100% - 110px); }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0f1015; --panel: #191b22; --ink: #ecebe6; --muted: #a4a7b5; --line: #8c90a0; --shadow: #000000;
+        --accent: #3fb0ff; --link: #86c8ff; --marker: rgba(255, 212, 59, 0.3); --track: #2b2e39; --bar: #767a8b;
+        --code-bg: #232736; --callout: #20232d; --term-bg: #08090c; --head-bg: #08090c; --pill-bg: #ffd43b; --pill-ink: #16161d;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <header>
+        <h1>PixivDownloader v1.15.0</h1>
+        <p><strong>更新紹介動画</strong> リンクをブラウザーにコピーしてご覧ください <code>https://www.bilibili.com/video/BV1fg1TzmEaT</code></p>
+      </header>
+      <section>
+        <h2>AI にダウンロードを任せる</h2>
+        <p>skill を入れれば、Claude Code、Codex、Cursor などが会話で Pixiv を閲覧・ダウンロードできます（要 Node.js）：</p>
+        <p><code>npx skills add Sywyar/PixivDownloader --skill pixivdownloader -g</code></p>
+        <ul>
+          <li><strong>権限は項目ごと</strong> キーは操作・プラグイン単位で許可し、接続元 IP も制限できます。</li>
+          <li><strong>キーは会話に貼らない</strong> 環境変数 <code>PIXIV_PROGRAM_KEY</code> に設定します。</li>
+          <li><strong>skill 非対応なら</strong> <code>/openapi</code> か「エージェント用プロンプト」を渡します。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>ページエディターと認証</h2>
+        <ul>
+          <li><strong>ページエディター</strong> ログインページのレイアウトや CSS を編集し、HTML・CSS・JavaScript で独自のコンポーネントも作れます。</li>
+          <li><strong>6 種類の認証</strong> オンライン：Turnstile、reCAPTCHA v2。オフライン：ALTCHA（SHA-256 / PBKDF2）、文字認証、スライドパズル。</li>
+          <li><strong>サーバーで再確認</strong> フォームに関連付けると、認証を通過するまで送信できません。どちらも任意の公式プラグインです。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>複数 Cookie のローテーション</h2>
+        <ul>
+          <li><strong>自動で次へ</strong> Cookie を最大 8 個保存し、無効化や 429 の際は優先・予備の順に再試行します。</li>
+          <li><strong>作業は失われない</strong> すべて使えないときはキューを一時停止し、処理待ちの作品を保持します。</li>
+          <li><strong>個別に関連付け</strong> 「マイ Pixiv」とそのスケジュールは Cookie を 1 つ関連付け、後から変更できません。認証情報は暗号化して保存します。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>翻訳プラグインの更新</h2>
+        <ul>
+          <li><strong>独立したプラグイン</strong> 小説翻訳は「翻訳」プラグインになり、AI、自前の LibreTranslate、DeepL など 10 種類の機械翻訳 API に対応。</li>
+          <li><strong>バックグラウンド翻訳</strong> ページを閉じても続行し、一時停止・キャンセル・再起動後の再開に対応。オフライン翻訳も可能です。</li>
+          <li><strong>エンジン別の版</strong> 訳文は言語とエンジンごとに保存され、閲覧やエクスポート時に選べます。</li>
+        </ul>
+      </section>
+      <section>
+        <h2>その他の更新と更新時の注意</h2>
+        <p>ほかにもローカル作品のインポート、作品フォルダーテンプレート、設定のエクスポート・インポート、PostgreSQL 17 / 18 対応などがあります（詳しくは Releases ページの更新ログへ）。<strong>更新時の注意</strong> SDK 1.x のサードパーティ製プラグインは SDK 2.x への移行と再ビルドが必要です。ホストとあわせて、ダウンロードワークベンチとギャラリーのプラグインも更新してください。</p>
+      </section>
+      <section>
+        <h2>アンケート結果と今後の変更</h2>
+        <p>このお知らせの作成時点で、PostHog の 2 つのアンケートに次の回答が寄せられています。</p>
+        <p><strong>ダウンロードワークベンチのレイアウト設定調査</strong> 回答 11 件 · 回答率 22%</p>
+        <ul>
+          <li><strong>新しいワークベンチ</strong> <code>pixiv-batch-alt</code> 7 票 · 63.6%</li>
+          <li><strong>横長ワークベンチ</strong> <code>pixiv-batch-landscape</code> 3 票 · 27.3%</li>
+          <li><strong>縦長のクラシックレイアウト</strong> <code>pixiv-batch-portrait</code> 1 票 · 9.1%</li>
+        </ul>
+        <p><strong>今後</strong> クラシックのダウンロードページ（横長・縦長レイアウト）を廃止し、新しいダウンロードページに統一します。</p>
+        <p><strong>マルチユーザーモード継続調査</strong> 回答 3 件 · 回答率 30%</p>
+        <ul>
+          <li><strong>利用しません</strong> <code>No</code> 2 票 · 66.7%</li>
+          <li><strong>利用します</strong> <code>Yes</code> 1 票 · 33.3%</li>
+        </ul>
+        <p><strong>今後</strong> 現在の利用者が対象でも「利用しません」が上回り、セキュリティ上のリスクもあるため、マルチユーザーモードを削除し個人利用モード（solo）のみとします。調査プラグインも取り下げ、手動ダウンロードを改善します。</p>
+        <p>新たな疑問やご提案は、もうしばらく続くアンケートや GitHub でお寄せください。皆さんの声を楽しみにしています。ご利用ありがとうございます！</p>
+        <ul>
+          <li><a href="https://github.com/Sywyar/PixivDownloader/issues" target="_blank" rel="noopener noreferrer">GitHub でフィードバック</a></li>
+          <li><a href="https://github.com/Sywyar/PixivDownloader/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+          <li><a href="https://sywyar.github.io/PixivDownloader/" target="_blank" rel="noopener noreferrer">ドキュメント</a></li>
+        </ul>
+      </section>
+      <footer>
+        <p>公開日 <time datetime="2026-11-28">2026 年 11 月 28 日</time> · リンクはブラウザーにコピーして開いてください</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
