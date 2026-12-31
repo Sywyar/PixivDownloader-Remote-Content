@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "sequence": 12,
-  "generatedAt": "2026-12-21T11:09:53Z",
-  "expiresAt": "2027-01-20T11:09:53Z",
+  "sequence": 13,
+  "generatedAt": "2026-12-31T08:31:09Z",
+  "expiresAt": "2027-01-30T08:31:09Z",
   "requiredLocales": [
     "zh-CN",
     "en-US",
@@ -119,6 +119,43 @@
           "summary": "AI 에이전트가 작품을 둘러보고 다운로드할 수 있게 되었고, 페이지 편집기, 작업 인증, 여러 Cookie 순환 사용이 추가되었으며, 소설 번역은 별도 플러그인으로 분리되었습니다. 다운로드 페이지와 다중 사용자 모드 설문 결과, 그리고 이후 변경 사항도 함께 안내합니다.",
           "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/v1-15-0-release-2026-11-28/ko-KR.html",
           "contentSha256": "17566a9346ad5319b577927a697ee48099efa2083c9ba1f4349572d85b4a1e67"
+        }
+      }
+    },
+    {
+      "id": "new-year-2027",
+      "publishedAt": "2026-12-31T08:31:09Z",
+      "severity": "info",
+      "locales": {
+        "zh-CN": {
+          "title": "2027，新年快乐",
+          "summary": "开门见喜，岁岁欢喜。附 PixivDownloader 近况与升级提醒。",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/new-year-2027/zh-CN.html",
+          "contentSha256": "377f2f62126ed2d51261b54583b89f6360c6f0d49fd7dc39c982a194ea14ef82"
+        },
+        "en-US": {
+          "title": "Happy New Year 2027",
+          "summary": "May every door you open lead to joy. With a look at what is next for PixivDownloader and a note before you upgrade.",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/new-year-2027/en-US.html",
+          "contentSha256": "b25143fcc0540e8bb84d01e212890a91b4b35a85a45f6524c4cfcc35291cbada"
+        },
+        "zh-Hant": {
+          "title": "2027，新年快樂",
+          "summary": "開門見喜，歲歲歡喜。附 PixivDownloader 近況與升級提醒。",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/new-year-2027/zh-Hant.html",
+          "contentSha256": "edd8c6f7c2e98582ba9611dbfee5a547fb7cf6909134606fd9e520f2b654eda3"
+        },
+        "ja-JP": {
+          "title": "2027年 謹賀新年",
+          "summary": "扉の向こうに、笑顔あふれる一年を。PixivDownloader の近況と更新前のご注意もお知らせします。",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/new-year-2027/ja-JP.html",
+          "contentSha256": "1cb81ce1c7289db674c788236051b53912acf278ced93ee8289045eec53bbd39"
+        },
+        "ko-KR": {
+          "title": "2027 새해 복 많이 받으세요",
+          "summary": "문을 열면 기쁨이 가득한 한 해가 되기를. PixivDownloader 근황과 업그레이드 안내를 함께 전합니다.",
+          "contentUrl": "https://sywyar.github.io/PixivDownloader-Remote-Content/announcements/new-year-2027/ko-KR.html",
+          "contentSha256": "ed0a21789fe960e76bb7ea0791caf19a6e6a643ddfa847238970acdbfd7f146d"
         }
       }
     }
