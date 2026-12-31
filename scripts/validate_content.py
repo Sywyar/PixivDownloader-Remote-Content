@@ -52,12 +52,25 @@ ALLOWED_TAGS = {
     "header", "section", "footer", "h1", "h2", "p", "ul", "li", "strong",
     "a", "time", "code",
 }
+SVG_SHAPES = {"path", "circle", "ellipse", "rect", "line"}
+SVG_TAGS = {"svg", "g"} | SVG_SHAPES
+SVG_PRESENTATION = {"class", "transform", "fill", "stroke", "stroke-width", "stroke-linecap", "opacity"}
+# HTMLParser 会把属性名转成小写。属性值只放行数字、颜色和绘图指令，不允许 url() 引用。
+SVG_VALUE_RE = re.compile(r"[A-Za-z0-9#.,() -]*\Z")
+SVG_CLASS_RE = re.compile(r"[a-z][a-z0-9-]*\Z")
 VOID_TAGS = {"meta"}
 ALLOWED_ATTRIBUTES = {
     "html": {"lang"},
     "meta": {"charset", "http-equiv", "name", "content"},
     "a": {"href", "target", "rel"},
     "time": {"datetime"},
+    "svg": {"class", "viewbox", "aria-hidden"},
+    "g": SVG_PRESENTATION,
+    "path": SVG_PRESENTATION | {"d"},
+    "circle": SVG_PRESENTATION | {"cx", "cy", "r"},
+    "ellipse": SVG_PRESENTATION | {"cx", "cy", "rx", "ry"},
+    "rect": SVG_PRESENTATION | {"x", "y", "width", "height", "rx"},
+    "line": SVG_PRESENTATION | {"x1", "y1", "x2", "y2"},
 }
 ALLOWED_PARENTS = {
     "html": {None},
@@ -80,6 +93,9 @@ ALLOWED_PARENTS = {
     "a": {"p", "li"},
     "time": {"p"},
     "code": {"p", "li"},
+    "svg": {"header", "section", "p"},
+    "g": {"svg", "g"},
+    **{shape: {"svg", "g"} for shape in SVG_SHAPES},
 }
 
 
@@ -182,7 +198,7 @@ class AnnouncementParser(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        require(tag in ALLOWED_TAGS, f"{self.path.relative_to(ROOT)}: <{tag}> is forbidden")
+        require(tag in ALLOWED_TAGS or tag in SVG_TAGS, f"{self.path.relative_to(ROOT)}: <{tag}> is forbidden")
         parent = self.stack[-1] if self.stack else None
         require(parent in ALLOWED_PARENTS[tag],
                 f"{self.path.relative_to(ROOT)}: <{tag}> is not allowed below <{parent}>")
@@ -209,8 +225,19 @@ class AnnouncementParser(HTMLParser):
         elif tag == "time":
             require(set(values) == {"datetime"} and DATE_RE.fullmatch(values["datetime"]),
                     f"{self.path.relative_to(ROOT)}: time needs an ISO date")
+        elif tag in SVG_TAGS:
+            self.validate_svg(tag, values)
         if tag not in VOID_TAGS:
             self.stack.append(tag)
+
+    def validate_svg(self, tag: str, values: dict[str, str]) -> None:
+        if tag == "svg":
+            require(values.get("aria-hidden") == "true" and "viewbox" in values,
+                    f"{self.path.relative_to(ROOT)}: <svg> must be decorative and declare viewBox")
+        for name, value in values.items():
+            pattern = SVG_CLASS_RE if name == "class" else SVG_VALUE_RE
+            require(pattern.fullmatch(value) and "url" not in value.lower(),
+                    f"{self.path.relative_to(ROOT)}: unsafe value for {name} on <{tag}>")
 
     def handle_endtag(self, tag: str) -> None:
         require(tag not in VOID_TAGS and self.stack and self.stack[-1] == tag,
@@ -224,6 +251,8 @@ class AnnouncementParser(HTMLParser):
             self.style_parts.append(data)
         elif self.stack and self.stack[-1] == "title":
             self.title_parts.append(data)
+        elif self.stack and self.stack[-1] in SVG_TAGS and data.strip():
+            self.fail("text inside <svg> is forbidden")
         elif not self.stack and data.strip():
             self.fail("text outside the document is forbidden")
 

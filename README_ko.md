@@ -22,7 +22,7 @@
 
 - **사전 서명 검증 및 해시 바인딩**: `announcements/index.json` 원본 바이트는 공식 신뢰 루트(`pixivdownloader-official-root-2026-07`)로 Ed25519 서명됩니다. 클라이언트는 JSON 파싱 전에 서명, 유효 기간, 단조 증가하는 `sequence`를 검증하고 각 HTML 본문의 SHA-256을 대조합니다.
 - **유효 기간 및 불변성**: 색인의 유효 기간은 최대 31일입니다. 수정이나 갱신 시마다 `sequence`를 증가시키고 `generatedAt` / `expiresAt` 및 `index.json.sig`를 새로 생성해야 합니다. 서명 키를 교체하기 전에 새 키를 신뢰하는 클라이언트를 먼저 배포해야 합니다. **이미 게시된 공지 HTML과 기존 언어 메타데이터는 수정하거나 삭제할 수 없으며**, 정정이 필요한 경우 새 `message-id`로 게시해야 합니다(기존 공지에 새 언어를 추가하는 것은 허용됨).
-- **제한된 정적 HTML**: `scripts/validate_content.py`가 허용하는 정적 텍스트 태그, 단일 인라인 `<style>`, 엄격한 CSP meta, `no-referrer` 및 허용된 HTTPS 링크만 사용할 수 있습니다. 스크립트, 이벤트 속성, 폼, iframe, 이미지, 외부 글꼴 및 외부 네트워크 요청은 금지됩니다.
+- **제한된 정적 HTML**: `scripts/validate_content.py`가 허용하는 정적 텍스트 태그, 장식용 인라인 SVG 기본 도형, 단일 인라인 `<style>`, 엄격한 CSP meta, `no-referrer` 및 허용된 HTTPS 링크만 사용할 수 있습니다. 스크립트, 이벤트 속성, 폼, iframe, 이미지 파일, 외부 글꼴 및 외부 네트워크 요청은 금지됩니다.
 - **공개 범위**: 이 저장소와 GitHub Pages의 모든 파일은 공개 정보이므로 자격 증명, 개인 정보 또는 비공개 데이터를 커밋하지 마세요.
 
 저장소 루트에서 로컬 테스트 및 콘텐츠 검증을 실행합니다(Python 3 필요):

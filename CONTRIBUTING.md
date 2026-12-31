@@ -19,7 +19,8 @@
 - 仅允许单个内联 `<style>`（使用系统字体，禁止 `url()` 与 `@import`）；
 - 必须包含与模板完全一致的严格 CSP `<meta>` 标签与 `no-referrer` 策略；
 - 外部链接仅允许指向 `https://github.com/Sywyar/PixivDownloader`、PixivDownloader 在线文档，或 `scripts/validate_content.py` 中 `ALLOWED_REFERENCE_LINKS` 显式白名单内的精确 HTTPS 地址；
-- 严禁包含脚本、内联事件、表单、iframe、音视频、图片、外部字体或任何外部网络请求。
+- 装饰图形可用内联 `<svg>`：须带 `viewBox` 与 `aria-hidden="true"`，只含 `g`、`path`、`circle`、`ellipse`、`rect`、`line` 及校验器列出的绘图属性，不得包含文字、链接、`style` 属性或 `url()` 引用；
+- 严禁包含脚本、内联事件、表单、iframe、音视频、图片文件、外部字体或任何外部网络请求。
 
 ## 3. 本地校验与线上核验
 
@@ -36,5 +37,5 @@ python scripts/validate_content.py --base-ref origin/master
 ## English summary
 
 1. **Add or translate announcements**: Create `<locale>.html` files under `announcements/<message-id>/` (`[a-z0-9][a-z0-9-]{0,79}`) for every locale in `requiredLocales` (`zh-CN`, `en-US`, `zh-Hant`, `ja-JP`, `ko-KR`). Record the exact GitHub Pages URLs and lowercase SHA-256 digests in `announcements/index.json`, increment `sequence`, and set a validity window of at most 31 days. Published HTML files and existing locale metadata are immutable; use a new `message-id` for corrections.
-2. **HTML profile**: Follow an existing HTML file's exact CSP meta tag, `no-referrer` policy, single inline `<style>` (no `url()` / `@import`), and allowlisted HTTPS links (`ALLOWED_REFERENCE_LINKS` in `scripts/validate_content.py`). Scripts, event handlers, forms, iframes, images, and external assets are rejected.
+2. **HTML profile**: Follow an existing HTML file's exact CSP meta tag, `no-referrer` policy, single inline `<style>` (no `url()` / `@import`), and allowlisted HTTPS links (`ALLOWED_REFERENCE_LINKS` in `scripts/validate_content.py`). Decorative inline `<svg>` needs `viewBox` and `aria-hidden="true"` and may contain only `g`, `path`, `circle`, `ellipse`, `rect`, and `line` with the drawing attributes listed in the validator; text, links, `style` attributes, and `url()` references are rejected. Scripts, event handlers, forms, iframes, image files, and external assets are rejected.
 3. **Validation**: Run the three Python commands above before publishing. Local content validation checks the signature file's format; `Content validation / validate` separately verifies the Ed25519 signature. After the maintainer updates `announcements/index.json.sig` and publishes to `master`, verify that GitHub Pages serves the updated URLs.

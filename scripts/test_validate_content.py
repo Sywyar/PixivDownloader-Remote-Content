@@ -10,6 +10,11 @@ import validate_content as validator
 DOCUMENT = (Path(__file__).parents[1]
             / "announcements" / "welcome-2026-08-12" / "en-US.html").read_text(encoding="utf-8")
 TITLE = "Welcome to PixivDownloader"
+SVG = (
+    '<svg class="art" viewBox="0 0 10 10" aria-hidden="true"><g class="sway" transform="rotate(4 5 5)">'
+    '<path fill="#b01018" d="M0 0h10v10h-10z"/><circle cx="5" cy="5" r="2" fill="none" stroke="#f0b440"/>'
+    '</g></svg>'
+)
 
 
 def validate(source: str) -> None:
@@ -44,6 +49,38 @@ class ContentValidatorTest(unittest.TestCase):
             with self.subTest(source=source[-100:]):
                 with self.assertRaises(validator.ValidationError):
                     validate(source)
+
+    def test_inline_svg_shapes_are_accepted(self):
+        validate(DOCUMENT.replace("</header>", SVG + "</header>", 1))
+
+    def test_unsafe_svg_is_rejected(self):
+        replacements = (
+            ("<path ", "<script>alert(1)</script><path "),
+            ("<path ", "<style>path{fill:red}</style><path "),
+            ("<path ", "<foreignObject></foreignObject><path "),
+            ("<path ", '<image href="https://evil.example/x.png"/><path '),
+            ("<path ", '<use href="#shape"/><path '),
+            ("<path ", '<a href="https://evil.example/"></a><path '),
+            ("<path ", '<animate attributeName="d"/><path '),
+            ("<path ", "<text>label</text><path "),
+            ("<path ", "label<path "),
+            ("<path ", '<path onload="alert(1)" '),
+            ("<path ", '<path style="fill:red" '),
+            ("<path ", '<path href="https://evil.example/x" '),
+            ('fill="#b01018"', 'fill="url(https://evil.example/x)"'),
+            ('fill="#b01018"', 'fill="URL(#shape)"'),
+            ('fill="#b01018"', 'fill="&#117;rl(#shape)"'),
+            ('class="sway"', 'class="sway other"'),
+            (' aria-hidden="true"', ""),
+            (' viewBox="0 0 10 10"', ""),
+        )
+        for old, new in replacements:
+            with self.subTest(new=new):
+                self.assertIn(old, SVG)
+                with self.assertRaises(validator.ValidationError):
+                    validate(DOCUMENT.replace("</header>", SVG.replace(old, new, 1) + "</header>", 1))
+        with self.assertRaises(validator.ValidationError):
+            validate(DOCUMENT.replace("<main>", SVG + "<main>", 1))
 
     def test_security_policy_is_required_verbatim(self):
         with self.assertRaises(validator.ValidationError):

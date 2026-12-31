@@ -22,7 +22,7 @@
 
 - **先验签名与摘要绑定**：`announcements/index.json` 原始字节由官方信任根（`pixivdownloader-official-root-2026-07`）签署 Ed25519 detached 签名。客户端在解析 JSON 前先验签，校验有效期与单调递增的 `sequence`，并核对每份 HTML 正文的精确 SHA-256。
 - **有效期与不可变性**：索引有效期最长 31 天；每次修改或续期均须递增 `sequence`、刷新 `generatedAt` / `expiresAt` 并重新生成 `index.json.sig`。轮换签名密钥前，须先发布信任新密钥的客户端。**已发布的公告 HTML 与既有语言元数据不可修改或删除**；订正内容必须使用新的 `message-id`（允许为已有公告补齐新语言）。
-- **受控静态 HTML**：仅允许 `scripts/validate_content.py` 白名单内的静态排版标签、单个内联 `<style>`、严格 CSP meta、`no-referrer` 以及受控 HTTPS 链接；禁止脚本、事件属性、表单、iframe、图片、外部字体或任何外部网络请求。
+- **受控静态 HTML**：仅允许 `scripts/validate_content.py` 白名单内的静态排版标签、装饰用内联 SVG 基本图形、单个内联 `<style>`、严格 CSP meta、`no-referrer` 以及受控 HTTPS 链接；禁止脚本、事件属性、表单、iframe、图片文件、外部字体或任何外部网络请求。
 - **公开边界**：本仓库及 GitHub Pages 上的全部文件均为公开信息，严禁提交凭据、个人信息或非公开数据。
 
 在仓库根目录运行本地测试与内容校验（需 Python 3）：
